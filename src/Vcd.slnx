@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Vcd.Contracts/Vcd.Contracts.csproj" />
+  <Project Path="Vcd.Equipment.Core/Vcd.Equipment.Core.csproj" />
+  <Project Path="Vcd.Equipment.Logging/Vcd.Equipment.Logging.csproj" />
+  <Project Path="Vcd.Hmi.Wpf/Vcd.Hmi.Wpf.csproj" />
+  <Project Path="Vcd.Motion.SpiiPlus/Vcd.Motion.SpiiPlus.csproj" />
+  <Project Path="Vcd.Plc.Map/Vcd.Plc.Map.csproj" />
+</Solution>
