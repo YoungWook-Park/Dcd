@@ -1,0 +1,9 @@
+{
+  "id": "Manual_NoOp",
+  "root": {
+    "type": "sequence",
+    "children": [
+      { "type": "step", "id": "Step_NoOp" }
+    ]
+  }
+}

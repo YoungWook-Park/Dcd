@@ -1,9 +1,13 @@
-﻿<Application x:Class="Vcd.Hmi.Wpf.App"
+<Application x:Class="Vcd.Hmi.Wpf.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Vcd.Hmi.Wpf"
              StartupUri="MainWindow.xaml">
-    <Application.Resources>
-         
-    </Application.Resources>
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/DarkTheme.xaml" />
+        <ResourceDictionary Source="Views/Styles/MergedThemeControls.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
 </Application>

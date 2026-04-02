@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/Views/Styles/Controls.DataGrid.xaml" />
+    <ResourceDictionary Source="/Views/Styles/Controls.TabControl.xaml" />
+    <ResourceDictionary Source="/Views/Styles/Controls.ComboBox.xaml" />
+    <ResourceDictionary Source="/Views/Styles/Controls.ToggleButton.xaml" />
+    <ResourceDictionary Source="/Views/Styles/Controls.GroupBox.xaml" />
+    <ResourceDictionary Source="/Views/Styles/Controls.ScrollViewer.xaml" />
+    <ResourceDictionary Source="/Views/Styles/Controls.UserControl.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

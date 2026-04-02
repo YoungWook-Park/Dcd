@@ -1,0 +1,77 @@
+<UserControl x:Class="Vcd.Hmi.Wpf.Views.Manual.Plc.ManualPlcView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:plc="clr-namespace:Vcd.Hmi.Wpf.Views.Manual.Plc"
+             mc:Ignorable="d"
+             d:DesignWidth="1880"
+             d:DesignHeight="900"
+             d:DataContext="{d:DesignInstance Type=plc:ManualPlcViewModel, IsDesignTimeCreatable=False}">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="16">
+      <TextBlock Text="Analogs (kPa from map)" FontWeight="Bold" Margin="0,0,0,8" />
+      <TextBlock Text="{Binding ChamberKpa, StringFormat=Chamber kPa: {0}}" />
+      <TextBlock Margin="0,4,0,0" Text="{Binding RegulatorKpa, StringFormat=Regulator: {0}}" />
+      <TextBlock Margin="0,4,0,16" Text="{Binding EscV, StringFormat=ESC: {0}}" />
+
+      <TextBlock Text="Stage vacuum (green = DO+DI match, red = DO without sensor)" FontWeight="Bold" Margin="0,0,0,8" />
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+        <StackPanel Margin="0,0,24,0">
+          <TextBlock Text="Low stage" HorizontalAlignment="Center" Margin="0,0,0,4" />
+          <CheckBox Content="DO vac on" IsChecked="{Binding DoLowStageVac}" />
+          <Border Width="100" Height="28" Margin="0,8,0,0" CornerRadius="4">
+            <Border.Style>
+              <Style TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource Brush.Border}" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding LowStageVacOk}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource Brush.Good}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding LowStageVacFault}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource Brush.Danger}" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Border.Style>
+            <TextBlock Text="FB" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Text="High stage" HorizontalAlignment="Center" Margin="0,0,0,4" />
+          <CheckBox Content="DO vac on" IsChecked="{Binding DoHighStageVac}" />
+          <Border Width="100" Height="28" Margin="0,8,0,0" CornerRadius="4">
+            <Border.Style>
+              <Style TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource Brush.Border}" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding HighStageVacOk}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource Brush.Good}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding HighStageVacFault}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource Brush.Danger}" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Border.Style>
+            <TextBlock Text="FB" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </StackPanel>
+      </StackPanel>
+
+      <TextBlock Text="Digital (subset)" FontWeight="Bold" Margin="0,0,0,8" />
+      <CheckBox Content="DO Vac pump request" IsChecked="{Binding DoVacPumpRequest}" />
+      <CheckBox Content="DO Vent" IsChecked="{Binding DoVent}" />
+      <CheckBox Content="DO Chamber → bond" IsChecked="{Binding DoChamberBond}" />
+      <CheckBox Content="DO Chamber → ready" IsChecked="{Binding DoChamberReady}" />
+
+      <TextBlock Text="DI" FontWeight="Bold" Margin="0,16,0,8" />
+      <TextBlock Text="{Binding DiEStop, StringFormat=E-stop OK: {0}}" />
+      <TextBlock Text="{Binding DiDoor, StringFormat=Door closed: {0}}" />
+      <TextBlock Text="{Binding DiPumpRunning, StringFormat=Pump run: {0}}" />
+      <TextBlock Text="{Binding DiLowVac, StringFormat=Low vac sensor: {0}}" />
+      <TextBlock Text="{Binding DiHighVac, StringFormat=High vac sensor: {0}}" />
+      <TextBlock Text="{Binding DiAtAtmospheric, StringFormat=At atmospheric: {0}}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

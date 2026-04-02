@@ -1,8 +1,42 @@
 <Solution>
-  <Project Path="Vcd.Contracts/Vcd.Contracts.csproj" />
-  <Project Path="Vcd.Equipment.Core/Vcd.Equipment.Core.csproj" />
-  <Project Path="Vcd.Equipment.Logging/Vcd.Equipment.Logging.csproj" />
-  <Project Path="Vcd.Hmi.Wpf/Vcd.Hmi.Wpf.csproj" />
-  <Project Path="Vcd.Motion.SpiiPlus/Vcd.Motion.SpiiPlus.csproj" />
-  <Project Path="Vcd.Plc.Map/Vcd.Plc.Map.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Vcd.Contracts/Vcd.Contracts.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Equipment.Core/Vcd.Equipment.Core.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Equipment.Core.Tests/Vcd.Equipment.Core.Tests.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Equipment.History/Vcd.Equipment.History.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Equipment.History.Tests/Vcd.Equipment.History.Tests.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Equipment.Logging/Vcd.Equipment.Logging.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Equipment.Logging.Tests/Vcd.Equipment.Logging.Tests.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Hmi.Wpf/Vcd.Hmi.Wpf.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Motion.SpiiPlus/Vcd.Motion.SpiiPlus.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Motion.SpiiPlus.Tests/Vcd.Motion.SpiiPlus.Tests.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Plc.Map.Tests/Vcd.Plc.Map.Tests.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Vcd.Plc.Map/Vcd.Plc.Map.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
 </Solution>

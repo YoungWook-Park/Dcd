@@ -87,9 +87,21 @@ Common rules for this repository (.NET / WPF and related modules).
 
 ---
 
+## WPF UI (HMI)
+
+- Prefer **Fluent** theme packages for a consistent dark shell (see
+  `SPEC_UI_Hmi.md`).
+- Keep **shared brushes, typography, and spacing** in `App.xaml` resource
+  dictionaries; feature views use merged dictionaries where helpful.
+- **WindowStyle=None** with custom chrome is planned for the operator shell;
+  document deviations in the UI SPEC.
+
+---
+
 ## Change History
 
 | Date | Summary |
 |------|---------|
+| 2026-03-31 | WPF UI: Fluent + XAML resource layout note (ROADMAP Phase 0) |
 | 2026-03-31 | English guidelines; React sections removed |
 | 2026-03-31 | Prior Korean draft superseded |

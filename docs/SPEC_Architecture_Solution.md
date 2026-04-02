@@ -14,7 +14,7 @@
 | `Vcd.Equipment.Core` | 시퀀스 엔진, 인터락, 레시피 저장소 **인터페이스**, `EquipmentSnapshot` 빌더 연동 지점. WPF 미참조. |
 | `Vcd.Equipment.Logging` | CSV 오류/이력 로그, 보관 정리. |
 | `Vcd.Plc.Map` | I/O 맵 스냅샷, 소켓 클라이언트(또는 인메모리 시뮬). |
-| `Vcd.Motion.SpiiPlus` | SPiiPlus 연결, 버퍼9, JobQueue, `IModule`. (SDK 없을 때는 Stub 구현) |
+| `Vcd.Motion.SpiiPlus` | SPiiPlus 연결, 버퍼9, JobQueue, `IMotionGateway` + `IMotionCommands`. (SDK 없을 때 Stub) |
 | `Vcd.Hmi.Wpf` | MVVM, 뷰, `IDialogService`, DI 호스트(`Microsoft.Extensions.Hosting` 권장). |
 
 ---

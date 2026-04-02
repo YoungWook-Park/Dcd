@@ -1,0 +1,9 @@
+{
+  "id": "Manual_AbsMove",
+  "root": {
+    "type": "sequence",
+    "children": [
+      { "type": "step", "id": "Step_NoOp" }
+    ]
+  }
+}

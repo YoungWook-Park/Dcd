@@ -3,6 +3,7 @@
 | 항목 | 내용 |
 |------|------|
 | 관련 | [PRD_Lamination_Simulator.md](PRD_Lamination_Simulator.md) |
+| 구현 규약·폴더·네이밍 | [CONVENTIONS_Hmi_Sequences.md](CONVENTIONS_Hmi_Sequences.md) |
 
 ---
 

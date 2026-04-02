@@ -93,6 +93,8 @@ Phased order by **dependency** (not calendar). See [TECH_STACK.md](TECH_STACK.md
 
 **Refs:** [SPEC_UI_Hmi.md](SPEC_UI_Hmi.md), [SPEC_Layout_Recipe.md](SPEC_Layout_Recipe.md)
 
+**HMI/시퀀스 실행 계획·규약:** [PLAN_Hmi_Sequence_Execution.md](PLAN_Hmi_Sequence_Execution.md), [CONVENTIONS_Hmi_Sequences.md](CONVENTIONS_Hmi_Sequences.md)
+
 ---
 
 ## Phase 7 — History, 3D, analytics
@@ -111,4 +113,5 @@ Phased order by **dependency** (not calendar). See [TECH_STACK.md](TECH_STACK.md
 
 | Date | Summary |
 |------|---------|
+| 2026-04-01 | Link PLAN/CONVENTIONS for HMI·sequence execution and naming. |
 | 2026-03-31 | Initial ROADMAP |

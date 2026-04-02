@@ -1,0 +1,9 @@
+{
+  "id": "Semi_LoadAndBond",
+  "root": {
+    "type": "sequence",
+    "children": [
+      { "type": "step", "id": "Step_NoOp" }
+    ]
+  }
+}

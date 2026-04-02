@@ -1,0 +1,22 @@
+<UserControl x:Class="Vcd.Hmi.Wpf.Views.Device.RobotDeviceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:device="clr-namespace:Vcd.Hmi.Wpf.Views.Device"
+             mc:Ignorable="d"
+             d:DesignWidth="900"
+             d:DesignHeight="400"
+             d:DataContext="{d:DesignInstance Type=device:RobotDeviceViewModel}">
+  <StackPanel>
+    <TextBlock Text="Robot" FontWeight="Bold" Margin="0,0,0,8" />
+    <TextBlock Text="Robot controller settings will be added here (protocol, IP, etc.)."
+               TextWrapping="Wrap"
+               Opacity="0.85"
+               Margin="0,0,0,12" />
+    <ToggleButton Content="Device active (placeholder)"
+                  IsChecked="{Binding IsRobotDeviceActive, Mode=TwoWay}"
+                  HorizontalAlignment="Left"
+                  Padding="12,6" />
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,10 @@
+{
+  "id": "AutoMain",
+  "root": {
+    "type": "sequence",
+    "children": [
+      { "type": "step", "id": "Step_PreFlightChecks" },
+      { "type": "ref", "id": "Semi_LoadAndBond" }
+    ]
+  }
+}

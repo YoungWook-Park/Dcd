@@ -1,0 +1,42 @@
+<UserControl x:Class="Vcd.Hmi.Wpf.Views.Device.DeviceShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:device="clr-namespace:Vcd.Hmi.Wpf.Views.Device"
+             xmlns:main="clr-namespace:Vcd.Hmi.Wpf.Views.Main"
+             mc:Ignorable="d"
+             d:DesignWidth="1920"
+             d:DesignHeight="984"
+             d:DataContext="{d:DesignInstance Type=device:DeviceShellViewModel}">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <main:EquipmentStatusView Grid.Row="0"
+                              DataContext="{Binding EquipmentStatus}"
+                              Margin="0,0,0,8" />
+
+    <TabControl Grid.Row="1"
+                TabStripPlacement="Left"
+                Margin="0,0,0,0">
+      <TabItem Header="PLC">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
+          <device:PlcDeviceView DataContext="{Binding Plc}" />
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Motor">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
+          <device:MotorDeviceView DataContext="{Binding Motor}" />
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Robot">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
+          <device:RobotDeviceView DataContext="{Binding Robot}" />
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

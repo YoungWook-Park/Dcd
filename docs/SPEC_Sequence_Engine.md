@@ -3,6 +3,7 @@
 | 항목 | 내용 |
 |------|------|
 | 관련 | [SPEC_Sequence.md](SPEC_Sequence.md), [SPEC_Model_Flow.md](SPEC_Model_Flow.md) |
+| C# 정의·스텝 id | [CONVENTIONS_Hmi_Sequences.md](CONVENTIONS_Hmi_Sequences.md) (`Vcd.Contracts.Define.SequenceDef`) |
 
 ---
 

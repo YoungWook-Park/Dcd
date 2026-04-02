@@ -1,0 +1,54 @@
+<UserControl x:Class="Vcd.Hmi.Wpf.Views.Device.PlcDeviceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:device="clr-namespace:Vcd.Hmi.Wpf.Views.Device"
+             mc:Ignorable="d"
+             d:DesignWidth="900"
+             d:DesignHeight="700"
+             d:DataContext="{d:DesignInstance Type=device:PlcDeviceViewModel}">
+  <StackPanel>
+    <TextBlock Text="PLC" FontWeight="Bold" Margin="0,0,0,8" />
+    <ToggleButton Content="Device active (poll / sequence visibility)"
+                  IsChecked="{Binding IsPlcDeviceActive, Mode=TwoWay}"
+                  HorizontalAlignment="Left"
+                  Margin="0,0,0,12"
+                  Padding="12,6" />
+
+    <Grid Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="140" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="Host" VerticalAlignment="Center" />
+      <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding PlcHost, UpdateSourceTrigger=PropertyChanged}" Margin="0,4" />
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="Port" VerticalAlignment="Center" />
+      <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding PlcPort, UpdateSourceTrigger=PropertyChanged}" Margin="0,4" />
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="Poll (ms)" VerticalAlignment="Center" />
+      <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding PollIntervalMs, UpdateSourceTrigger=PropertyChanged}" Margin="0,4" />
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="Connect TO (ms)" VerticalAlignment="Center" />
+      <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding PlcConnectTimeoutMs, UpdateSourceTrigger=PropertyChanged}" Margin="0,4" />
+      <CheckBox Grid.Row="4" Grid.Column="1" Content="PLC simulator mode (sequence preflight)" IsChecked="{Binding UseSimulator}" />
+    </Grid>
+
+    <Button Content="Apply (session)"
+            Command="{Binding ApplyCommand}"
+            Style="{StaticResource AccentButton}"
+            HorizontalAlignment="Left"
+            Margin="0,0,0,20" />
+
+    <TextBlock Text="History (Phase 7)" FontWeight="Bold" Margin="0,0,0,8" />
+    <TextBlock Text="{Binding HistoryStatusText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+    <CheckBox Content="Record lamination samples (interval from appsettings)"
+              IsChecked="{Binding HistoryRecording}"
+              IsEnabled="{Binding CanToggleHistoryRecording}" />
+  </StackPanel>
+</UserControl>

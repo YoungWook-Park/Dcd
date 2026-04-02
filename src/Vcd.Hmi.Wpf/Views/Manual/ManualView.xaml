@@ -1,0 +1,39 @@
+<UserControl x:Class="Vcd.Hmi.Wpf.Views.Manual.ManualView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:manual="clr-namespace:Vcd.Hmi.Wpf.Views.Manual"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:motor="clr-namespace:Vcd.Hmi.Wpf.Views.Manual.Motor"
+             xmlns:plc="clr-namespace:Vcd.Hmi.Wpf.Views.Manual.Plc"
+             xmlns:robot="clr-namespace:Vcd.Hmi.Wpf.Views.Manual.Robot"
+             mc:Ignorable="d"
+             d:DesignWidth="1920"
+             d:DesignHeight="984"
+             d:DataContext="{d:DesignInstance Type=manual:ManualViewModel, IsDesignTimeCreatable=False}">
+  <UserControl.Resources>
+    <DataTemplate DataType="{x:Type plc:ManualPlcViewModel}">
+      <plc:ManualPlcView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type motor:MotorViewModel}">
+      <motor:MotorView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type robot:RobotViewModel}">
+      <robot:RobotView />
+    </DataTemplate>
+  </UserControl.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Margin="12,8,12,0">
+      <Button Content="PLC / IO" Command="{Binding ShowPlcCommand}" Margin="0,0,8,0" Padding="12,6" />
+      <Button Content="Motor" Command="{Binding ShowMotorCommand}" Margin="0,0,8,0" Padding="12,6" />
+      <Button Content="Robot" Command="{Binding ShowRobotCommand}" Padding="12,6" />
+    </StackPanel>
+    <ContentControl Grid.Row="1"
+                    Content="{Binding CurrentManualSection}"
+                    Margin="0,8,0,0" />
+  </Grid>
+</UserControl>
