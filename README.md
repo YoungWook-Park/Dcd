@@ -8,7 +8,7 @@
 
 - **.NET SDK 10** (솔루션 타깃: `net10.0` / WPF는 `net10.0-windows`)
 - **Windows** — `Vcd.Hmi.Wpf` 실행 및 WPF 빌드
-- 실제 ACS 통신: MMI **SPiiPlus .NET** 설치 또는 저장소의 [`external/SpiiPlus/README.txt`](external/SpiiPlus/README.txt) 안내에 따른 DLL 배치 (재배포 조건은 ACS 정책을 따릅니다)
+- 실제 ACS 통신: MMI **SPiiPlus .NET** 설치 후 [`external/SpiiPlus/README.txt`](external/SpiiPlus/README.txt)대로 `ACS.SPiiPlusNET6.dll`을 `external/SpiiPlus/`에 복사(저장소에는 DLL을 포함하지 않음)
 
 ---
 

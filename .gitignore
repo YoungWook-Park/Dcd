@@ -25,3 +25,6 @@ Desktop.ini
 
 # Local / mistakes
 nul
+
+# ACS SPiiPlus .NET (vendor binary; copy per external/SpiiPlus/README.txt)
+external/SpiiPlus/*.dll
