@@ -8,5 +8,6 @@
     <ResourceDictionary Source="/Views/Styles/Controls.GroupBox.xaml" />
     <ResourceDictionary Source="/Views/Styles/Controls.ScrollViewer.xaml" />
     <ResourceDictionary Source="/Views/Styles/Controls.UserControl.xaml" />
+    <ResourceDictionary Source="/Views/Styles/Controls.Teach.xaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

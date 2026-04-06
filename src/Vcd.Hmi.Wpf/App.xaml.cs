@@ -42,6 +42,8 @@ public partial class App : System.Windows.Application
 
   public static IDialogService Dialogs { get; } = new MessageBoxDialogService();
 
+  public static ActiveRecipeService ActiveRecipe { get; private set; } = null!;
+
   public static string ResolveLogDirectory() =>
       LogDirectoryLayout.Resolve(Paths.RecipeRoot, Paths.LogsSubfolder);
 
@@ -85,6 +87,8 @@ public partial class App : System.Windows.Application
         ? new SpiiPlusMotionGateway(motionOptions)
         : new StubMotionGateway(motionOptions);
     MotionCommands = new MotionCommands(Motion);
+
+    ActiveRecipe = new ActiveRecipeService();
 
     PlcRuntime = new HmiPlcService(TimeSpan.FromMilliseconds(Plc.PollIntervalMs));
 

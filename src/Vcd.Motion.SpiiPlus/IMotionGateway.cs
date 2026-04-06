@@ -66,6 +66,11 @@ public interface IMotionGateway : IAsyncDisposable
       int axisIndex,
       CancellationToken cancellationToken = default);
 
+  /// <summary>Live axis flags for HMI (stub simulates jog/moving; SPiiPlus uses controller motor state).</summary>
+  Task<AxisMonitorState> ReadAxisMonitorStateAsync(
+      int axisIndex,
+      CancellationToken cancellationToken = default);
+
   /// <summary>Poll until axis reports home or timeout (default job timeout).</summary>
   Task WaitUntilAxisHomeAsync(
       int axisIndex,

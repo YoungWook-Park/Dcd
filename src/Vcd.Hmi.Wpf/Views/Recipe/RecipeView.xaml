@@ -8,32 +8,117 @@
              d:DesignWidth="1920"
              d:DesignHeight="984"
              d:DataContext="{d:DesignInstance Type=recipe:RecipeViewModel}">
-  <Grid Margin="16">
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="280" />
-      <ColumnDefinition Width="*" />
-    </Grid.ColumnDefinitions>
+  <Grid Margin="12">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
-      <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
-    <TextBlock Text="{Binding StatusMessage}" FontWeight="Bold" Grid.ColumnSpan="2" Margin="0,0,0,8" />
-
-    <DockPanel Grid.Row="1" Grid.Column="0">
-      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
-        <Button Content="Refresh" Command="{Binding RefreshCommand}" />
-        <Button Content="Folder" Command="{Binding OpenFolderCommand}" />
+    <Grid Grid.Row="0" Margin="0,0,0,8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Text="{Binding StatusMessage}" FontWeight="SemiBold" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Content="Refresh" Command="{Binding RefreshListCommand}" Margin="0,0,8,0" Padding="10,4" />
+        <Button Content="Folder" Command="{Binding OpenFolderCommand}" Padding="10,4" />
       </StackPanel>
-      <ListBox ItemsSource="{Binding Files}" SelectedItem="{Binding SelectedFile}" />
-    </DockPanel>
+    </Grid>
 
-    <StackPanel Grid.Row="1" Grid.Column="1" Margin="16,0,0,0">
-      <Button Content="Apply recipe" Command="{Binding ApplySelectedCommand}" Margin="0,0,0,8" HorizontalAlignment="Left" />
-      <Button Content="Copy" Command="{Binding CopySelectedCommand}" HorizontalAlignment="Left" />
-      <Button Content="Delete" Command="{Binding DeleteSelectedCommand}" HorizontalAlignment="Left" Margin="0,8,0,0" />
-      <Button Content="Save as (stub)" Command="{Binding SaveAsCommand}" HorizontalAlignment="Left" Margin="0,16,0,0" />
-    </StackPanel>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="280" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <DockPanel Grid.Column="0">
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Recipe files (right-click)"
+                   Opacity="0.85"
+                   Margin="0,0,0,6"
+                   FontSize="11" />
+        <ListBox ItemsSource="{Binding Files}"
+                 SelectedItem="{Binding SelectedFile}"
+                 DisplayMemberPath="DisplayName">
+          <ListBox.ContextMenu>
+            <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                         Background="#FFF8F8F8"
+                         Foreground="Black">
+              <ContextMenu.Resources>
+                <Style TargetType="MenuItem">
+                  <Setter Property="Foreground" Value="Black" />
+                </Style>
+              </ContextMenu.Resources>
+              <MenuItem Header="레시피 적용" Command="{Binding ContextApplyCommand}" />
+              <Separator />
+              <MenuItem Header="새로 생성" Command="{Binding ContextNewCommand}" />
+              <MenuItem Header="복사" Command="{Binding ContextCopyCommand}" />
+              <MenuItem Header="삭제" Command="{Binding ContextDeleteCommand}" />
+              <MenuItem Header="이름 변경" Command="{Binding ContextRenameCommand}" />
+              <MenuItem Header="저장" Command="{Binding ContextSaveCommand}" />
+            </ContextMenu>
+          </ListBox.ContextMenu>
+        </ListBox>
+      </DockPanel>
+
+      <TabControl Grid.Column="1" Margin="12,0,0,0">
+        <TabItem Header="Motor">
+          <Grid Margin="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="200" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <DockPanel Grid.Column="0">
+              <TextBlock DockPanel.Dock="Top" Text="축" FontWeight="SemiBold" Margin="0,0,0,6" />
+              <ListBox ItemsSource="{Binding WorkingDocument.Motor.Axes}"
+                       SelectedItem="{Binding SelectedMotorAxis}"
+                       DisplayMemberPath="AxisDisplayName" />
+            </DockPanel>
+            <DockPanel Grid.Column="1" Margin="12,0,0,0">
+              <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                <Button Content="행 추가" Command="{Binding AddMotorPositionCommand}" Margin="0,0,8,0" Padding="10,4" />
+                <Button Content="선택 행 삭제" Command="{Binding RemoveMotorPositionCommand}" Padding="10,4" />
+              </StackPanel>
+              <DataGrid x:Name="MotorPositionsGrid"
+                        ItemsSource="{Binding SelectedMotorAxis.Positions}"
+                        SelectedItem="{Binding SelectedMotorPosition}"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        IsReadOnly="False"
+                        CellEditEnding="MotorPositionsGrid_OnCellEditEnding">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Position name" Binding="{Binding PositionName, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                  <DataGridTextColumn Header="Target" Binding="{Binding TargetPosition, UpdateSourceTrigger=PropertyChanged}" Width="90" />
+                  <DataGridTextColumn Header="Velocity" Binding="{Binding Velocity, UpdateSourceTrigger=PropertyChanged}" Width="80" />
+                  <DataGridTextColumn Header="Accel" Binding="{Binding Accel, UpdateSourceTrigger=PropertyChanged}" Width="80" />
+                  <DataGridTextColumn Header="Decel" Binding="{Binding Decel, UpdateSourceTrigger=PropertyChanged}" Width="80" />
+                  <DataGridTextColumn Header="Jerk" Binding="{Binding Jerk, UpdateSourceTrigger=PropertyChanged}" Width="80" />
+                </DataGrid.Columns>
+              </DataGrid>
+            </DockPanel>
+          </Grid>
+        </TabItem>
+        <TabItem Header="Robot">
+          <StackPanel Margin="16">
+            <TextBlock Text="로봇 레시피 항목은 추후 정의 예정입니다." TextWrapping="Wrap" Opacity="0.85" />
+            <TextBlock Text="{Binding WorkingDocument.Robot.Note}" Margin="0,12,0,0" Visibility="Collapsed" />
+          </StackPanel>
+        </TabItem>
+        <TabItem Header="PLC">
+          <StackPanel Margin="16">
+            <TextBlock Text="PLC 레시피 항목은 추후 정의 예정입니다." TextWrapping="Wrap" Opacity="0.85" />
+          </StackPanel>
+        </TabItem>
+        <TabItem Header="Sequence">
+          <StackPanel Margin="16">
+            <CheckBox Content="박리 스킵"
+                      IsChecked="{Binding SkipDelamination, Mode=TwoWay}"
+                      Margin="0,0,0,8" />
+            <TextBlock Text="시퀀스 관련 추가 파라미터는 이후 확장합니다." Opacity="0.75" TextWrapping="Wrap" />
+          </StackPanel>
+        </TabItem>
+      </TabControl>
+    </Grid>
   </Grid>
 </UserControl>

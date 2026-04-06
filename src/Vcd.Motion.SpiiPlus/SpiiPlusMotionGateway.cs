@@ -194,8 +194,35 @@ public sealed class SpiiPlusMotionGateway : IMotionGateway, IAsyncDisposable
             if (!_connected)
               throw new InvalidOperationException("Not connected.");
 
-            _api.GetMotorState(ToAxis(axisIndex));
-            return Task.FromResult(false);
+            MotorStates st = _api.GetMotorState(ToAxis(axisIndex));
+            const MotorStates homeMask = (MotorStates)0x00040000;
+            return Task.FromResult((st & homeMask) != 0);
+          },
+          cancellationToken,
+          _options.DefaultJobTimeout);
+
+  public Task<AxisMonitorState> ReadAxisMonitorStateAsync(
+      int axisIndex,
+      CancellationToken cancellationToken = default) =>
+      _queue.EnqueueAsync(
+          _ =>
+          {
+            if (!_connected)
+              throw new InvalidOperationException("Not connected.");
+
+            MotorStates st = _api.GetMotorState(ToAxis(axisIndex));
+            const MotorStates move = (MotorStates)0x00000001;
+            const MotorStates fault = (MotorStates)0x00000040;
+            const MotorStates posLim = (MotorStates)0x00000800;
+            const MotorStates negLim = (MotorStates)0x00001000;
+            const MotorStates home = (MotorStates)0x00040000;
+            return Task.FromResult(
+                new AxisMonitorState(
+                    AtHome: (st & home) != 0,
+                    IsMoving: (st & move) != 0,
+                    Fault: (st & fault) != 0,
+                    PlusLimit: (st & posLim) != 0,
+                    MinusLimit: (st & negLim) != 0));
           },
           cancellationToken,
           _options.DefaultJobTimeout);

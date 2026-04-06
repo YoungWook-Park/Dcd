@@ -229,6 +229,24 @@ public sealed class StubMotionGateway : IMotionGateway, IAsyncDisposable
           cancellationToken,
           _options.DefaultJobTimeout);
 
+  public Task<AxisMonitorState> ReadAxisMonitorStateAsync(
+      int axisIndex,
+      CancellationToken cancellationToken = default) =>
+      _queue.EnqueueAsync(
+          _ =>
+          {
+            ThrowIfSimulatedAxis(axisIndex);
+            lock (_sync)
+            {
+              bool home = _atHome[axisIndex];
+              bool moving = _jogPlus.ContainsKey(axisIndex) || _jogMinus.ContainsKey(axisIndex);
+              return Task.FromResult(
+                  new AxisMonitorState(home, moving, Fault: false, PlusLimit: false, MinusLimit: false));
+            }
+          },
+          cancellationToken,
+          _options.DefaultJobTimeout);
+
   public async Task WaitUntilAxisHomeAsync(
       int axisIndex,
       CancellationToken cancellationToken = default)

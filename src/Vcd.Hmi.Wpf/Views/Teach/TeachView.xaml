@@ -8,98 +8,308 @@
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=teach:TeachViewModel}"
              d:DesignHeight="900"
-             d:DesignWidth="800">
-  <Grid Margin="16">
+             d:DesignWidth="1600"
+             Background="#FF111827">
+
+  <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
+      <RowDefinition Height="60" />
       <RowDefinition Height="*" />
-      <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
-    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-      <Button Content="Recipe save (stub)" Command="{Binding SaveRecipeStubCommand}" />
-      <Button Content="Recipe load (stub)" Command="{Binding LoadRecipeStubCommand}" />
-    </StackPanel>
+    <Border Grid.Row="0"
+            Background="#FF1F2937"
+            BorderBrush="#FF374151"
+            BorderThickness="0,0,0,1">
+      <Grid Margin="24,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="0"
+                   Text="UNIT TEACHING"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   VerticalAlignment="Center" />
+
+        <StackPanel Grid.Column="2"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+          <Button Margin="0,0,12,0"
+                  Command="{Binding SaveTeachingToAppliedRecipeCommand}"
+                  Style="{StaticResource Teach.PrimaryButton}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="💾" FontSize="16" Margin="0,0,8,0" />
+              <TextBlock Text="레시피 저장" />
+            </StackPanel>
+          </Button>
+          <Button Command="{Binding ReloadTeachingFromAppliedCommand}"
+                  Style="{StaticResource Teach.PrimaryButton}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="📂" FontSize="16" Margin="0,0,8,0" />
+              <TextBlock Text="레시피 불러오기" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
 
     <Grid Grid.Row="1">
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="2*" />
+        <ColumnDefinition Width="200" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <DataGrid Grid.Column="0"
-                ItemsSource="{Binding Axes}"
-                AutoGenerateColumns="False"
-                IsReadOnly="True"
-                Margin="0,0,16,0">
-        <DataGrid.Columns>
-          <DataGridTextColumn Header="Axis" Binding="{Binding Name}" Width="*" />
-          <DataGridTextColumn Header="Servo" Binding="{Binding ServoOn}" Width="60" />
-          <DataGridTextColumn Header="Home" Binding="{Binding Home}" Width="60" />
-          <DataGridTextColumn Header="Move" Binding="{Binding Moving}" Width="60" />
-          <DataGridTextColumn Header="Fault" Binding="{Binding Fault}" Width="60" />
-        </DataGrid.Columns>
-      </DataGrid>
 
-      <GroupBox Grid.Column="1"
-                Header="Jog (hold button)"
-                VerticalAlignment="Top">
+      <Border Grid.Column="0"
+              Background="#FF1F2937"
+              BorderBrush="#FF374151"
+              BorderThickness="0,0,1,0">
         <StackPanel>
-          <TextBlock Text="Jog: IMotionCommands — velocity then RD_pJog/RD_nJog level 1/0 (SPEC_Motion_SpiiPlus §3.1). Stop clears jog bits + Halt."
-                     TextWrapping="Wrap"
-                     Opacity="0.8"
-                     Margin="0,0,0,10"
-                     FontSize="11" />
-          <Grid Margin="0,0,0,10">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Grid.Column="0" Text="Velocity" VerticalAlignment="Center" Margin="0,0,8,6" />
-            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding JogVelocity, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6" />
-            <TextBlock Grid.Row="1" Grid.Column="0" Text="Inc Δ" VerticalAlignment="Center" Margin="0,0,8,6" />
-            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding IncMoveDistance, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6" />
-            <TextBlock Grid.Row="2" Grid.Column="0" Text="Axis" VerticalAlignment="Center" Margin="0,0,8,0" />
-            <ComboBox Grid.Row="2"
-                      Grid.Column="1"
-                      ItemsSource="{Binding JogAxisOptions}"
-                      DisplayMemberPath="ComboDisplay"
-                      SelectedItem="{Binding SelectedJogAxis, Mode=TwoWay}" />
-          </Grid>
-          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-            <Button Content="Jog +" Padding="12,6" Margin="0,0,8,0">
-              <i:Interaction.Triggers>
-                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
-                  <i:InvokeCommandAction Command="{Binding JogPositivePressCommand}" />
-                </i:EventTrigger>
-                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
-                  <i:InvokeCommandAction Command="{Binding JogPositiveReleaseCommand}" />
-                </i:EventTrigger>
-              </i:Interaction.Triggers>
-            </Button>
-            <Button Content="Jog −" Padding="12,6">
-              <i:Interaction.Triggers>
-                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
-                  <i:InvokeCommandAction Command="{Binding JogNegativePressCommand}" />
-                </i:EventTrigger>
-                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
-                  <i:InvokeCommandAction Command="{Binding JogNegativeReleaseCommand}" />
-                </i:EventTrigger>
-              </i:Interaction.Triggers>
-            </Button>
-          </StackPanel>
-          <Button Content="Inc move" Command="{Binding IncMoveCommand}" HorizontalAlignment="Left" />
-          <Button Content="Stop"
-                  Command="{Binding StopMotionCommand}"
-                  Style="{StaticResource StopButton}"
-                  Margin="0,12,0,0"
-                  HorizontalAlignment="Left" />
+          <RadioButton GroupName="TeachUnit"
+                       Content="UVW UNIT"
+                       IsChecked="{Binding IsUvwSelected, Mode=TwoWay}"
+                       Style="{StaticResource Teach.SidebarRadio}" />
+          <RadioButton GroupName="TeachUnit"
+                       Content="CHAMBER UNIT"
+                       IsChecked="{Binding IsChamberSelected, Mode=TwoWay}"
+                       Style="{StaticResource Teach.SidebarRadio}" />
         </StackPanel>
-      </GroupBox>
+      </Border>
+
+      <ScrollViewer Grid.Column="1"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="24">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Grid.Column="0">
+            <Border Style="{StaticResource Teach.PanelBorder}" Margin="0,0,0,20">
+              <StackPanel>
+                <TextBlock Text="모터 상태" Style="{StaticResource Teach.SectionTitle}" />
+                <DataGrid Style="{StaticResource Teach.DataGridStyle}"
+                          ColumnHeaderStyle="{StaticResource Teach.DataGridColumnHeader}"
+                          CellStyle="{StaticResource Teach.DataGridCell}"
+                          ItemsSource="{Binding MotorStatuses}"
+                          MinHeight="150"
+                          MaxHeight="260"
+                          VerticalScrollBarVisibility="Auto"
+                          IsReadOnly="True"
+                          SelectionMode="Single">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Axis"
+                                        Binding="{Binding AxisName}"
+                                        Width="72"
+                                        IsReadOnly="True" />
+                    <DataGridCheckBoxColumn Header="Home" Binding="{Binding Home}" Width="56" IsReadOnly="True" />
+                    <DataGridCheckBoxColumn Header="IsMoving" Binding="{Binding IsMoving}" Width="72" IsReadOnly="True" />
+                    <DataGridCheckBoxColumn Header="Fault" Binding="{Binding Fault}" Width="56" IsReadOnly="True" />
+                    <DataGridCheckBoxColumn Header="+Lim" Binding="{Binding PlusLimit}" Width="48" IsReadOnly="True" />
+                    <DataGridCheckBoxColumn Header="-Lim" Binding="{Binding MinusLimit}" Width="48" IsReadOnly="True" />
+                    <DataGridTemplateColumn Header="Servo / Fault" Width="200">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type teach:TeachMotorStatusRow}">
+                          <StackPanel Orientation="Horizontal">
+                            <Button Content="On"
+                                    Style="{StaticResource Teach.SmallActionButton}"
+                                    Command="{Binding DataContext.MotorEnableOnCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}" />
+                            <Button Content="Off"
+                                    Style="{StaticResource Teach.SmallActionButton}"
+                                    Command="{Binding DataContext.MotorEnableOffCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}" />
+                            <Button Content="Fault Clr"
+                                    Style="{StaticResource Teach.SmallActionButton}"
+                                    Margin="0"
+                                    Command="{Binding DataContext.MotorFaultClearCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                  </DataGrid.Columns>
+                </DataGrid>
+              </StackPanel>
+            </Border>
+
+            <!-- Jog + Inc side by side -->
+            <Border Style="{StaticResource Teach.PanelBorder}">
+              <StackPanel>
+                <TextBlock Text="조그 / Incremental Move" Style="{StaticResource Teach.SectionTitle}" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+
+                  <!-- Jog -->
+                  <Border Grid.Column="0"
+                          Background="#FF111827"
+                          BorderBrush="#FF374151"
+                          BorderThickness="1"
+                          Padding="12">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <TextBlock Text="조그 조작" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,8" />
+                        <TextBlock Text="축 선택:" Style="{StaticResource Teach.Label}" Margin="0,0,0,8" />
+                        <ComboBox Style="{StaticResource Teach.ComboBox}"
+                                  ItemsSource="{Binding JogAxisOptions}"
+                                  DisplayMemberPath="ComboDisplay"
+                                  SelectedItem="{Binding SelectedJogAxis, Mode=TwoWay}" />
+                        <TextBlock Text="조그 속도 (mm/s):" Style="{StaticResource Teach.Label}" Margin="0,12,0,8" />
+                        <TextBox Style="{StaticResource Teach.FieldTextBox}"
+                                 Text="{Binding JogVelocity, UpdateSourceTrigger=PropertyChanged}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center">
+                        <Button Content="▲&#x0a;+Jog"
+                                Style="{StaticResource Teach.JogPadButton}"
+                                Margin="0,0,0,8"
+                                ToolTip="+Jog (hold)">
+                          <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                              <i:InvokeCommandAction Command="{Binding JogPositivePressCommand}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                              <i:InvokeCommandAction Command="{Binding JogPositiveReleaseCommand}" />
+                            </i:EventTrigger>
+                          </i:Interaction.Triggers>
+                        </Button>
+                        <Button Content="■&#x0a;Stop"
+                                Style="{StaticResource Teach.StopPadButton}"
+                                Margin="0,0,0,8"
+                                Command="{Binding StopMotionCommand}"
+                                ToolTip="Stop axis" />
+                        <Button Content="▼&#x0a;-Jog"
+                                Style="{StaticResource Teach.JogPadButton}"
+                                ToolTip="-Jog (hold)">
+                          <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                              <i:InvokeCommandAction Command="{Binding JogNegativePressCommand}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                              <i:InvokeCommandAction Command="{Binding JogNegativeReleaseCommand}" />
+                            </i:EventTrigger>
+                          </i:Interaction.Triggers>
+                        </Button>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+
+                  <!-- Inc -->
+                  <Border Grid.Column="2"
+                          Background="#FF111827"
+                          BorderBrush="#FF374151"
+                          BorderThickness="1"
+                          Padding="12">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <TextBlock Text="Incremental Move" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,8" />
+                        <TextBlock Text="축 선택:" Style="{StaticResource Teach.Label}" Margin="0,0,0,8" />
+                        <ComboBox Style="{StaticResource Teach.ComboBox}"
+                                  ItemsSource="{Binding JogAxisOptions}"
+                                  DisplayMemberPath="ComboDisplay"
+                                  SelectedItem="{Binding SelectedJogAxis, Mode=TwoWay}" />
+                        <TextBlock Text="이동 거리 (mm):" Style="{StaticResource Teach.Label}" Margin="0,12,0,8" />
+                        <TextBox Style="{StaticResource Teach.FieldTextBox}"
+                                 Text="{Binding IncMoveDistance, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="속도 (mm/s):" Style="{StaticResource Teach.Label}" Margin="0,12,0,8" />
+                        <TextBox Style="{StaticResource Teach.FieldTextBox}"
+                                 Text="{Binding IncMoveVelocity, UpdateSourceTrigger=PropertyChanged}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center">
+                        <Button Content="→&#x0a;Move"
+                                Style="{StaticResource Teach.JogPadButton}"
+                                Width="100"
+                                Margin="0,0,0,8"
+                                Command="{Binding IncMoveCommand}"
+                                ToolTip="Incremental move" />
+                        <Button Content="■&#x0a;Stop"
+                                Style="{StaticResource Teach.StopPadButton}"
+                                Width="100"
+                                Command="{Binding StopMotionCommand}"
+                                ToolTip="Stop axis" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <Border Grid.Column="2" Style="{StaticResource Teach.PanelBorder}">
+            <StackPanel>
+              <TextBlock Text="티칭 포지션 (적용 레시피 · 선택 축)" Style="{StaticResource Teach.SectionTitle}" />
+              <DataGrid Style="{StaticResource Teach.DataGridStyle}"
+                        ColumnHeaderStyle="{StaticResource Teach.DataGridColumnHeader}"
+                        CellStyle="{StaticResource Teach.DataGridCell}"
+                        ItemsSource="{Binding TeachingPositions}"
+                        MinHeight="400"
+                        VerticalScrollBarVisibility="Auto"
+                        IsReadOnly="False">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Axis"
+                                      Binding="{Binding AxisName}"
+                                      Width="72"
+                                      IsReadOnly="True" />
+                  <DataGridTextColumn Header="Position name"
+                                      Binding="{Binding PositionLabel, UpdateSourceTrigger=PropertyChanged}"
+                                      Width="100" />
+                  <DataGridTextColumn Header="Target"
+                                      Binding="{Binding CommandValue, StringFormat=F3}"
+                                      Width="80" />
+                  <DataGridTextColumn Header="Feedback"
+                                      Binding="{Binding FeedbackText}"
+                                      Width="80"
+                                      IsReadOnly="True" />
+                  <DataGridTextColumn Header="Speed"
+                                      Binding="{Binding Speed, StringFormat=F1}"
+                                      Width="64" />
+                  <DataGridTextColumn Header="Accel"
+                                      Binding="{Binding Accel, StringFormat=F1}"
+                                      Width="64" />
+                  <DataGridTextColumn Header="Decel"
+                                      Binding="{Binding Decel, StringFormat=F1}"
+                                      Width="64" />
+                  <DataGridTextColumn Header="Jerk"
+                                      Binding="{Binding Jerk, StringFormat=F1}"
+                                      Width="64" />
+                  <DataGridTemplateColumn Header="Action" Width="88">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate DataType="{x:Type teach:TeachPositionRow}">
+                        <Button Content="이동"
+                                Style="{StaticResource Teach.PrimaryButton}"
+                                Padding="12,4"
+                                FontSize="10"
+                                Command="{Binding DataContext.TeachMoveCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </ScrollViewer>
     </Grid>
   </Grid>
 </UserControl>

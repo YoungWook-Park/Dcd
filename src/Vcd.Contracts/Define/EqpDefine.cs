@@ -25,6 +25,14 @@ public static class EqpDefine
         new(Axis_StageV, "Stage_V"),
         new(Axis_StageW, "Stage_W"),
       };
+
+  /// <summary>Stage U/V/W — teach / UVW unit subset.</summary>
+  public static IReadOnlyList<MotionAxisDescriptor> UvwAxes { get; } =
+      new MotionAxisDescriptor[] { MotionAxes[2], MotionAxes[3], MotionAxes[4] };
+
+  /// <summary>Lower / upper chamber Z — teach / chamber unit subset.</summary>
+  public static IReadOnlyList<MotionAxisDescriptor> ChamberAxes { get; } =
+      new MotionAxisDescriptor[] { MotionAxes[0], MotionAxes[1] };
 }
 
 /// <param name="AxisBufferIndex">ACS axis and program buffer index (same mapping).</param>
